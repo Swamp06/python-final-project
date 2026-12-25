@@ -92,7 +92,6 @@ class Query:
         elif status == "ended":
             query = query.where(Lot.ends_at <= utcnow())
         with SessionLocal() as db:
-            # Поиск в Python: SQLite не умеет сравнивать кириллицу без учёта регистра.
             return [to_lot(x) for x in db.scalars(query) if search.strip().casefold() in x.title.casefold()]
 
     @strawberry.field
@@ -149,7 +148,6 @@ class Mutation:
             raise ValueError("Сумма ставки: от 1 до 1 000 000 000 ₽")
         with SessionLocal() as db:
             require_user(db, user_id)
-            # Один UPDATE с условиями: из двух одновременных ставок пройдёт только корректная.
             changed = db.execute(
                 update(Lot)
                 .where(
