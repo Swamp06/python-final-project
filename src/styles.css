@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  font:
+    16px/1.5 "PT Sans",
+    sans-serif;
+  background: #f7f8f6;
+  color: #17211c;
+}
+h1,
+h2,
+.price {
+  font-family: "PT Serif", serif;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  padding: 12px 20px;
+  background: #14503c;
+}
+nav a {
+  color: #fff;
+}
+nav a.active {
+  font-weight: 700;
+}
+nav button {
+  margin-left: auto;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 20px;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #8a968f;
+  border-radius: 4px;
+}
+button {
+  background: #e8c464;
+  border-color: #b8902f;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stack,
+.stack label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stack {
+  gap: 12px;
+  max-width: 420px;
+}
+.lots,
+.bids {
+  list-style: none;
+  padding: 0;
+}
+.lots li,
+.bids li {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #cbd3ce;
+}
+.bids li {
+  grid-template-columns: 1fr 1fr auto;
+}
+.board {
+  background: #14503c;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  border: 4px solid #b8902f;
+  margin-bottom: 16px;
+}
+.price {
+  font-size: 3rem;
+}
+.timer {
+  font-variant-numeric: tabular-nums;
+}
+.hot {
+  font-weight: 700;
+  color: #d9480f;
+}
+.board .hot {
+  color: #ffd27a;
+}
+.error {
+  color: #a61b1b;
+}
+.note {
+  color: #56645c;
+}
+@media (max-width: 560px) {
+  .lots li {
+    grid-template-columns: 1fr 1fr;
+  }
+}
